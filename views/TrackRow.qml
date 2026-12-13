@@ -1,6 +1,7 @@
 import QtQuick
 import qs.Ui
 import qs.Commons
+import qs.Commons as Commons
 
 // One track: thumb, title / artist · album, duration. Used by the playlist,
 // queue and search lists so they all look the same.
@@ -25,7 +26,7 @@ Rectangle {
   radius: Style.cornerRadius
   color: selected ? Style.hoverFill : (hover.containsMouse ? Style.normalFill : "transparent")
   border.width: current ? Style.selectedBorderWidth : 0
-  border.color: Color.accent
+  border.color: Commons.Color.accent
 
   Row {
     anchors.fill: parent
@@ -50,11 +51,11 @@ Rectangle {
         visible: root.current
         textFormat: Text.PlainText
         text: "\u{F040A}"
-        color: Color.accent
+        color: Commons.Color.accent
         font.family: root.family
         font.pixelSize: Style.font.body
         style: Text.Outline
-        styleColor: Color.background
+        styleColor: Commons.Color.background
       }
     }
 
@@ -66,7 +67,7 @@ Rectangle {
         width: parent.width
         textFormat: Text.PlainText
         text: root.track && root.track.title ? root.track.title : ""
-        color: root.current ? Color.accent : Color.foreground
+        color: root.current ? Commons.Color.accent : Commons.Color.foreground
         font.family: root.family
         font.pixelSize: Style.font.body
         elide: Text.ElideRight
@@ -80,7 +81,7 @@ Rectangle {
           if (root.showAlbum && t.album) s += (s ? "  ·  " : "") + t.album
           return s
         }
-        color: Color.foreground
+        color: Commons.Color.foreground
         opacity: 0.6
         font.family: root.family
         font.pixelSize: Style.font.caption
@@ -94,7 +95,7 @@ Rectangle {
       anchors.verticalCenter: parent.verticalCenter
       textFormat: Text.PlainText
       text: (root.track && root.track.liked ? "\u{F02D1} " : "") + (root.track && root.track.dur ? root.track.dur : "")
-      color: Color.foreground
+      color: Commons.Color.foreground
       opacity: 0.5
       font.family: root.family
       font.pixelSize: Style.font.caption

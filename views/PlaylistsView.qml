@@ -1,6 +1,7 @@
 import QtQuick
 import qs.Ui
 import qs.Commons
+import qs.Commons as Commons
 
 // Library: a grid of the account's playlists; Enter drills into one, where
 // Enter on a row plays it in that playlist's context. Left / Backspace go back.
@@ -75,7 +76,7 @@ Item {
     visible: !root.openList && root.library.length === 0
     textFormat: Text.PlainText
     text: root.svc && root.svc.libraryLoading ? root.tr("playlists.loading", "Loading your library…") : root.tr("playlists.empty", "No playlists yet")
-    color: Color.foreground; opacity: 0.5
+    color: Commons.Color.foreground; opacity: 0.5
     font.family: root.family; font.pixelSize: Style.font.body
   }
 
@@ -126,7 +127,7 @@ Item {
               visible: cover.status !== Image.Ready
               textFormat: Text.PlainText
               text: cell.modelData.id === "LM" ? "\u{F02D1}" : "\u{F0CB8}"
-              color: Color.foreground; opacity: 0.5
+              color: Commons.Color.foreground; opacity: 0.5
               font.family: root.family; font.pixelSize: Style.font.displayLarge
             }
           }
@@ -134,7 +135,7 @@ Item {
             width: parent.width
             textFormat: Text.PlainText
             text: cell.modelData.title || ""
-            color: Color.foreground
+            color: Commons.Color.foreground
             font.family: root.family; font.pixelSize: Style.font.bodySmall
             elide: Text.ElideRight
           }
@@ -143,7 +144,7 @@ Item {
             textFormat: Text.PlainText
             text: (cell.modelData.count > 0 ? cell.modelData.count + " songs" : "") +
                   (cell.modelData.author && cell.modelData.count > 0 ? "  ·  " : "") + (cell.modelData.author || "")
-            color: Color.foreground; opacity: 0.5
+            color: Commons.Color.foreground; opacity: 0.5
             font.family: root.family; font.pixelSize: Style.font.caption
             elide: Text.ElideRight
           }
@@ -184,7 +185,7 @@ Item {
         width: parent.width - Style.space(190)
         textFormat: Text.PlainText
         text: root.openList ? root.openList.title : ""
-        color: Color.foreground
+        color: Commons.Color.foreground
         font.family: root.family; font.pixelSize: Style.font.subtitle; font.bold: true
         elide: Text.ElideRight
       }
@@ -208,7 +209,7 @@ Item {
       visible: root.loading
       textFormat: Text.PlainText
       text: root.tr("common.loading", "Loading…")
-      color: Color.foreground; opacity: 0.5
+      color: Commons.Color.foreground; opacity: 0.5
       font.family: root.family; font.pixelSize: Style.font.bodySmall
     }
 

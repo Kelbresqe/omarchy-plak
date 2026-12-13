@@ -1,6 +1,7 @@
 import QtQuick
 import qs.Ui
 import qs.Commons
+import qs.Commons as Commons
 
 // Footer: seek bar, transport, like/radio, volume. Bound to the MPRIS player
 // via the service; account actions go to the bridge.
@@ -31,7 +32,7 @@ Column {
       anchors.verticalCenter: parent.verticalCenter
       textFormat: Text.PlainText
       text: root.fmt(seek.dragging ? seek.liveValue : (root.player ? root.player.position : 0))
-      color: Color.foreground; opacity: 0.6
+      color: Commons.Color.foreground; opacity: 0.6
       font.family: root.family; font.pixelSize: Style.font.caption
       width: Style.space(34)
     }
@@ -52,7 +53,7 @@ Column {
       anchors.verticalCenter: parent.verticalCenter
       textFormat: Text.PlainText
       text: root.fmt(root.player && root.player.lengthSupported ? root.player.length : 0)
-      color: Color.foreground; opacity: 0.6
+      color: Commons.Color.foreground; opacity: 0.6
       font.family: root.family; font.pixelSize: Style.font.caption
       width: Style.space(34)
       horizontalAlignment: Text.AlignRight
@@ -70,7 +71,7 @@ Column {
       spacing: Style.space(2)
       PanelActionButton {
         iconText: root.svc && root.svc.liked === "LIKE" ? "\u{F0513}" : "\u{F0514}"
-        foreground: root.svc && root.svc.liked === "LIKE" ? Color.accent : Color.foreground
+        foreground: root.svc && root.svc.liked === "LIKE" ? Commons.Color.accent : Commons.Color.foreground
         tooltipText: root.tr("transport.like", "Like (f)")
         fontFamily: root.family
         enabled: root.svc && root.svc.ready && root.svc.video !== ""
@@ -78,7 +79,7 @@ Column {
       }
       PanelActionButton {
         iconText: root.svc && root.svc.liked === "DISLIKE" ? "\u{F0511}" : "\u{F0512}"
-        foreground: root.svc && root.svc.liked === "DISLIKE" ? Color.urgent : Color.foreground
+        foreground: root.svc && root.svc.liked === "DISLIKE" ? Commons.Color.urgent : Commons.Color.foreground
         tooltipText: root.tr("transport.dislike", "Dislike (d)")
         fontFamily: root.family
         enabled: root.svc && root.svc.ready && root.svc.video !== ""
@@ -137,7 +138,7 @@ Column {
       PanelActionButton {
         readonly property bool on: root.svc ? root.svc.shuffleOn : false
         iconText: "\u{F049D}"
-        foreground: on ? Color.accent : Color.foreground
+        foreground: on ? Commons.Color.accent : Commons.Color.foreground
         tooltipText: on ? root.tr("transport.shuffleOn", "Shuffle: on (m)") : root.tr("transport.shuffleOff", "Shuffle: off (m)")
         fontFamily: root.family
         visible: root.svc && root.svc.shuffleKnown
@@ -147,7 +148,7 @@ Column {
       PanelActionButton {
         readonly property string mode: root.svc ? root.svc.repeatMode : ""
         iconText: mode === "ONE" ? "\u{F0458}" : mode === "ALL" ? "\u{F0456}" : "\u{F0457}"
-        foreground: mode === "ALL" || mode === "ONE" ? Color.accent : Color.foreground
+        foreground: mode === "ALL" || mode === "ONE" ? Commons.Color.accent : Commons.Color.foreground
         tooltipText: mode === "ONE" ? root.tr("transport.repeatOne", "Repeat: this song (t)")
           : mode === "ALL" ? root.tr("transport.repeatAll", "Repeat: all (t)") : root.tr("transport.repeatOff", "Repeat: off (t)")
         fontFamily: root.family
@@ -159,7 +160,7 @@ Column {
         anchors.verticalCenter: parent.verticalCenter
         textFormat: Text.PlainText
         text: "\u{F057E}"
-        color: Color.foreground; opacity: 0.6
+        color: Commons.Color.foreground; opacity: 0.6
         font.family: root.family; font.pixelSize: Style.font.icon
         visible: root.svc && root.svc.volumeKnown
       }
@@ -174,7 +175,7 @@ Column {
       }
       PanelActionButton {
         iconText: root.svc && root.svc.sleepMinutesLeft > 0 ? "\u{F04B2}" : "\u{F04B2}"
-        foreground: root.svc && root.svc.sleepArmed ? Color.accent : Color.foreground
+        foreground: root.svc && root.svc.sleepArmed ? Commons.Color.accent : Commons.Color.foreground
         tooltipText: root.svc && root.svc.sleepAtEnd ? root.tr("transport.sleepEnd", "Sleeps at the end of this song (click to change)")
           : root.svc && root.svc.sleepMinutesLeft > 0
           ? root.svc.trn("transport.sleepIn", root.svc.sleepMinutesLeft, "Sleep in %1 min (click to change)").arg(I18n.formatNumber(root.svc.sleepMinutesLeft))

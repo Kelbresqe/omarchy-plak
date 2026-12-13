@@ -1,6 +1,7 @@
 import QtQuick
 import qs.Ui
 import qs.Commons
+import qs.Commons as Commons
 
 // Lyrics for the current track. Timed lines follow playback and can be
 // clicked to seek; otherwise the plain text scrolls.
@@ -49,7 +50,7 @@ Item {
       if (root.svc.lyricsLoading) return root.tr("lyrics.loading", "Looking up lyrics…")
       return root.tr("lyrics.none", "No lyrics for this track")
     }
-    color: Color.foreground; opacity: 0.5
+    color: Commons.Color.foreground; opacity: 0.5
     font.family: root.family; font.pixelSize: Style.font.body
   }
 
@@ -80,7 +81,7 @@ Item {
         text: modelData.line
         wrapMode: Text.Wrap
         horizontalAlignment: Text.AlignHCenter
-        color: index === root.current ? Color.accent : Color.foreground
+        color: index === root.current ? Commons.Color.accent : Commons.Color.foreground
         opacity: index === root.current ? 1 : (index < root.current ? 0.35 : 0.6)
         font.family: root.family
         font.pixelSize: index === root.current ? Style.font.subtitle : Style.font.body
@@ -110,7 +111,7 @@ Item {
       textFormat: Text.PlainText
       text: root.lyrics && root.lyrics.plain ? root.lyrics.plain : ""
       wrapMode: Text.Wrap
-      color: Color.foreground
+      color: Commons.Color.foreground
       opacity: 0.8
       font.family: root.family; font.pixelSize: Style.font.body
       lineHeight: 1.3
@@ -124,7 +125,7 @@ Item {
     visible: root.lyrics && root.lyrics.source !== ""
     textFormat: Text.PlainText
     text: root.lyrics ? root.lyrics.source : ""
-    color: Color.foreground; opacity: 0.35
+    color: Commons.Color.foreground; opacity: 0.35
     font.family: root.family; font.pixelSize: Style.font.caption
   }
 }

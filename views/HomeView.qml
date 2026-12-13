@@ -1,6 +1,7 @@
 import QtQuick
 import qs.Ui
 import qs.Commons
+import qs.Commons as Commons
 
 // Home: YouTube's rows for this account — Listen again, Mixed for you,
 // Quick picks… One click (or Enter) starts a tile.
@@ -38,7 +39,7 @@ Item {
     visible: root.shelves.length === 0
     textFormat: Text.PlainText
     text: root.svc && root.svc.homeLoading ? root.tr("home.loading", "Loading your home…") : root.tr("home.empty", "Nothing here yet")
-    color: Color.foreground; opacity: 0.5
+    color: Commons.Color.foreground; opacity: 0.5
     font.family: root.family; font.pixelSize: Style.font.body
   }
 
@@ -82,7 +83,7 @@ Item {
       Text {
         textFormat: Text.PlainText
         text: shelf.modelData.title
-        color: root.row === shelf.index ? Color.accent : Color.foreground
+        color: root.row === shelf.index ? Commons.Color.accent : Commons.Color.foreground
         opacity: root.row === shelf.index ? 1 : 0.7
         font.family: root.family; font.pixelSize: Style.font.bodySmall; font.bold: true
       }
@@ -139,9 +140,9 @@ Item {
                 anchors.margins: Style.space(3)
                 textFormat: Text.PlainText
                 text: card.modelData.kind === "song" ? "\u{F040A}" : card.modelData.kind === "album" ? "\u{F0025}" : "\u{F0CB8}"
-                color: Color.foreground
+                color: Commons.Color.foreground
                 font.family: root.family; font.pixelSize: Style.font.caption
-                style: Text.Outline; styleColor: Color.background
+                style: Text.Outline; styleColor: Commons.Color.background
                 opacity: 0.85
               }
             }
@@ -149,7 +150,7 @@ Item {
               width: parent.width
               textFormat: Text.PlainText
               text: card.modelData.title
-              color: Color.foreground
+              color: Commons.Color.foreground
               font.family: root.family; font.pixelSize: Style.font.caption
               elide: Text.ElideRight
             }
@@ -157,7 +158,7 @@ Item {
               width: parent.width
               textFormat: Text.PlainText
               text: card.modelData.subtitle
-              color: Color.foreground; opacity: 0.5
+              color: Commons.Color.foreground; opacity: 0.5
               font.family: root.family; font.pixelSize: Style.font.caption
               elide: Text.ElideRight
             }

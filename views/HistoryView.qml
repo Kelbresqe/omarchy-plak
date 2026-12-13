@@ -1,6 +1,7 @@
 import QtQuick
 import qs.Ui
 import qs.Commons
+import qs.Commons as Commons
 
 // History: what this account played, under the day headers YouTube Music
 // gives ("Today", "Last week", …, in the account's language). Enter plays a
@@ -51,7 +52,7 @@ Item {
     visible: root.rows.length === 0
     textFormat: Text.PlainText
     text: root.svc && root.svc.historyLoading ? root.tr("history.loading", "Loading your history…") : root.tr("history.empty", "Nothing played yet")
-    color: Color.foreground; opacity: 0.5
+    color: Commons.Color.foreground; opacity: 0.5
     font.family: root.family; font.pixelSize: Style.font.body
   }
 
@@ -76,7 +77,7 @@ Item {
           bottomPadding: Style.space(2)
           textFormat: Text.PlainText
           text: row.modelData.header
-          color: Color.foreground; opacity: 0.7
+          color: Commons.Color.foreground; opacity: 0.7
           font.family: root.family; font.pixelSize: Style.font.bodySmall; font.bold: true
         }
       }

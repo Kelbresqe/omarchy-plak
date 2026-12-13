@@ -1,6 +1,7 @@
 import QtQuick
 import qs.Ui
 import qs.Commons
+import qs.Commons as Commons
 
 // Vertical strip of view switchers. Glyphs are Nerd Font (Material range).
 Column {
@@ -31,13 +32,13 @@ Column {
       radius: Style.cornerRadius
       color: root.current === modelData.name ? Style.hoverFill : (hover.containsMouse ? Style.normalFill : "transparent")
       border.width: root.current === modelData.name ? Style.selectedBorderWidth : 0
-      border.color: Color.accent
+      border.color: Commons.Color.accent
 
       Text {
         anchors.centerIn: parent
         textFormat: Text.PlainText
         text: parent.modelData.glyph
-        color: root.current === parent.modelData.name ? Color.accent : Color.foreground
+        color: root.current === parent.modelData.name ? Commons.Color.accent : Commons.Color.foreground
         opacity: root.current === parent.modelData.name ? 1 : 0.7
         font.family: root.family
         font.pixelSize: Style.font.icon

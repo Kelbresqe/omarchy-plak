@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "io.github.kelbresqe.plak",
   "name": "Plak for YouTube Music",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "Kelbresqe",
   "license": "MIT",
   "description": "Your real YouTube Music account in the Omarchy bar: search, playlists, library, queue editing, synced lyrics, history, likes and radio, drawn from your theme. English and Turkish. Signs in through a normal Google login; no cookies or tokens ever leave the browser.",

@@ -1,6 +1,7 @@
 import QtQuick
 import qs.Ui
 import qs.Commons
+import qs.Commons as Commons
 
 // The Plak wordmark, centered, with an equalizer underline that breathes
 // while playing and follows cava when it is present.
@@ -26,14 +27,14 @@ Item {
       width: word.implicitHeight * 0.8
       height: width
       radius: width / 2
-      color: Color.accent
+      color: Commons.Color.accent
       Rectangle {
         anchors.centerIn: parent
         width: parent.width * 0.38
         height: width
         radius: width / 2
-        color: Color.background
-        Rectangle { anchors.centerIn: parent; width: 3; height: 3; radius: 1.5; color: Color.accent }
+        color: Commons.Color.background
+        Rectangle { anchors.centerIn: parent; width: 3; height: 3; radius: 1.5; color: Commons.Color.accent }
       }
     }
     Text {
@@ -41,7 +42,7 @@ Item {
       anchors.verticalCenter: parent.verticalCenter
       textFormat: Text.PlainText
       text: "Plak"
-      color: Color.foreground
+      color: Commons.Color.foreground
       font.family: root.family
       font.pixelSize: Style.font.display
       font.bold: true
@@ -78,7 +79,7 @@ Item {
         width: Style.space(4)
         height: Math.max(2, eq.height * level)
         radius: 2
-        color: Color.accent
+        color: Commons.Color.accent
         opacity: 0.35 + 0.6 * level
         Behavior on height { NumberAnimation { duration: root.spectrum.length > 0 ? 50 : 300 } }
       }

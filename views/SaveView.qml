@@ -1,6 +1,7 @@
 import QtQuick
 import qs.Ui
 import qs.Commons
+import qs.Commons as Commons
 
 // Save to playlist: the account's playlists that can take the song
 // (playlist/get_add_to_playlist), with a check on the ones that already
@@ -61,7 +62,7 @@ Item {
           width: parent.width
           textFormat: Text.PlainText
           text: root.tr("save.title", "Save to playlist")
-          color: Color.foreground
+          color: Commons.Color.foreground
           font.family: root.family; font.pixelSize: Style.font.subtitle; font.bold: true
           elide: Text.ElideRight
         }
@@ -69,7 +70,7 @@ Item {
           width: parent.width
           textFormat: Text.PlainText
           text: root.track ? root.track.title + (root.track.artist ? "  ·  " + root.track.artist : "") : ""
-          color: Color.accent
+          color: Commons.Color.accent
           font.family: root.family; font.pixelSize: Style.font.bodySmall
           elide: Text.ElideRight
         }
@@ -80,7 +81,7 @@ Item {
       visible: root.targets.length === 0
       textFormat: Text.PlainText
       text: root.svc && root.svc.saveLoading ? root.tr("save.loading", "Loading your playlists…") : root.tr("save.none", "No playlists you can add to")
-      color: Color.foreground; opacity: 0.5
+      color: Commons.Color.foreground; opacity: 0.5
       font.family: root.family; font.pixelSize: Style.font.bodySmall
     }
 
@@ -109,7 +110,7 @@ Item {
           anchors.verticalCenter: parent.verticalCenter
           textFormat: Text.PlainText
           text: target.modelData.title
-          color: Color.foreground
+          color: Commons.Color.foreground
           opacity: target.modelData.contains ? 0.55 : 1
           font.family: root.family; font.pixelSize: Style.font.body
           elide: Text.ElideRight
@@ -122,7 +123,7 @@ Item {
           visible: target.has
           textFormat: Text.PlainText
           text: "\u{F0E1E}"
-          color: Color.accent
+          color: Commons.Color.accent
           font.family: root.family; font.pixelSize: Style.font.body
         }
         MouseArea {

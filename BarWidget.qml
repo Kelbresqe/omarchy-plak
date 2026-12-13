@@ -3,6 +3,7 @@ import Quickshell
 import Quickshell.Io
 import qs.Ui
 import qs.Commons
+import qs.Commons as Commons
 
 // The now-playing pill: art thumb, "title · artist", and a hairline progress
 // bar along the bottom edge. Click for the panel.
@@ -34,7 +35,7 @@ BarWidget {
 
   readonly property bool showIdle: root.setting("showWhenIdle", true)
   readonly property real maxLabelWidth: Number(root.setting("maxLabelWidth", 180)) || 180
-  readonly property color fg: bar ? bar.barForeground : Color.foreground
+  readonly property color fg: bar ? bar.barForeground : Commons.Color.foreground
   readonly property color dimFg: Qt.darker(fg, 1.5)
 
   visible: hasMedia || showIdle
@@ -141,7 +142,7 @@ BarWidget {
           ctx.strokeStyle = Qt.rgba(root.dimFg.r, root.dimFg.g, root.dimFg.b, 0.35)
           ctx.beginPath(); ctx.arc(c, c, r, 0, Math.PI * 2); ctx.stroke()
           if (ring.value > 0) {
-            ctx.strokeStyle = Color.accent
+            ctx.strokeStyle = Commons.Color.accent
             ctx.beginPath(); ctx.arc(c, c, r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * ring.value); ctx.stroke()
           }
         }
@@ -204,7 +205,7 @@ BarWidget {
     anchors.left: body.left
     height: 1
     width: root.hasMedia ? body.width * root.progress : 0
-    color: Color.accent
+    color: Commons.Color.accent
     opacity: root.isPlaying ? 0.9 : 0.5
     visible: root.hasMedia && root.vertical
     Behavior on width { NumberAnimation { duration: 400 } }

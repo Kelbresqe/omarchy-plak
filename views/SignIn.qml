@@ -1,6 +1,7 @@
 import QtQuick
 import qs.Ui
 import qs.Commons
+import qs.Commons as Commons
 import "../Bridge.js" as Bridge
 
 // Shown instead of the views until the bridge reports `ready`.
@@ -17,7 +18,7 @@ Column {
     width: parent.width
     textFormat: Text.PlainText
     text: "Plak"
-    color: Color.foreground
+    color: Commons.Color.foreground
     font.family: root.family
     font.pixelSize: Style.font.subtitle
     font.bold: true
@@ -26,7 +27,7 @@ Column {
     width: parent.width
     textFormat: Text.PlainText
     text: root.desc.key ? root.tr(root.desc.key, root.desc.text) : ""
-    color: Color.foreground
+    color: Commons.Color.foreground
     opacity: 0.7
     font.family: root.family
     font.pixelSize: Style.font.body
@@ -37,7 +38,7 @@ Column {
     visible: svc && svc.app === "signed-out"
     textFormat: Text.PlainText
     text: root.tr("signin.hint", "Opens Google's sign-in page in a normal browser window, with the address bar showing. Google blocks sign-in in Plak's own window because the plugin remote-controls it. The window uses Plak's own browser profile, and the plugin never sees your password or cookies.")
-    color: Color.foreground
+    color: Commons.Color.foreground
     opacity: 0.45
     font.family: root.family
     font.pixelSize: Style.font.bodySmall

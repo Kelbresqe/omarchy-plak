@@ -1,6 +1,7 @@
 import QtQuick
 import qs.Ui
 import qs.Commons
+import qs.Commons as Commons
 
 // Up next, as the player has it. Enter jumps to a row.
 Item {
@@ -58,7 +59,7 @@ Item {
     visible: root.queue.items.length === 0
     textFormat: Text.PlainText
     text: root.tr("queue.empty", "Nothing queued — start a playlist")
-    color: Color.foreground; opacity: 0.5
+    color: Commons.Color.foreground; opacity: 0.5
     font.family: root.family; font.pixelSize: Style.font.body
   }
 
@@ -71,7 +72,7 @@ Item {
         ? root.svc.trn("queue.header", root.queue.items.length, "Up next  ·  %1 tracks  ·  g jumps to the current one")
             .arg(I18n.formatNumber(root.queue.items.length))
         : ""
-      color: Color.foreground; opacity: 0.5
+      color: Commons.Color.foreground; opacity: 0.5
       font.family: root.family; font.pixelSize: Style.font.caption
     }
     ListView {

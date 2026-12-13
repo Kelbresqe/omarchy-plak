@@ -1,6 +1,7 @@
 import QtQuick
 import qs.Ui
 import qs.Commons
+import qs.Commons as Commons
 
 // Search. The field takes the keyboard while it has focus; Escape or Down
 // hands it back to the list.
@@ -86,7 +87,7 @@ Item {
       textFormat: Text.PlainText
       visible: root.loading || (root.lastQuery !== "" && root.flat.length === 0)
       text: root.loading ? root.tr("search.searching", "Searching…") : root.tr("search.none", "No results")
-      color: Color.foreground; opacity: 0.5
+      color: Commons.Color.foreground; opacity: 0.5
       font.family: root.family; font.pixelSize: Style.font.caption
     }
 

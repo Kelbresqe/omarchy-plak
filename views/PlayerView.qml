@@ -1,6 +1,7 @@
 import QtQuick
 import qs.Ui
 import qs.Commons
+import qs.Commons as Commons
 import QtQuick.Effects
 
 // Now playing: big art, title, artist, album. Space toggles playback.
@@ -82,7 +83,7 @@ Item {
           id: discMask
           anchors.fill: parent
           radius: width / 2
-          color: Color.background
+          color: Commons.Color.background
           layer.enabled: true
         }
         // Two images so a new track crossfades in rather than popping.
@@ -140,7 +141,7 @@ Item {
             var ctx = getContext("2d")
             ctx.clearRect(0, 0, width, height)
             var c = width / 2
-            ctx.strokeStyle = Qt.rgba(Color.background.r, Color.background.g, Color.background.b, 0.28)
+            ctx.strokeStyle = Qt.rgba(Commons.Color.background.r, Commons.Color.background.g, Commons.Color.background.b, 0.28)
             ctx.lineWidth = 1
             for (var r = c * 0.3; r < c - 2; r += 5) { ctx.beginPath(); ctx.arc(c, c, r, 0, Math.PI * 2); ctx.stroke() }
           }
@@ -151,21 +152,21 @@ Item {
           width: parent.width * 0.3; height: width; radius: width / 2
           color: "transparent"
           border.width: 2
-          border.color: Qt.rgba(Color.background.r, Color.background.g, Color.background.b, 0.55)
+          border.color: Qt.rgba(Commons.Color.background.r, Commons.Color.background.g, Commons.Color.background.b, 0.55)
         }
         Rectangle {
           anchors.centerIn: parent
           width: Style.space(12); height: width; radius: width / 2
-          color: Color.background
+          color: Commons.Color.background
           border.width: 1
-          border.color: Color.accent
+          border.color: Commons.Color.accent
         }
         Text {
           anchors.centerIn: parent
           visible: artA.status !== Image.Ready && artB.status !== Image.Ready
           textFormat: Text.PlainText
           text: "\u{F075A}"
-          color: Color.foreground; opacity: 0.4
+          color: Commons.Color.foreground; opacity: 0.4
           font.family: root.family; font.pixelSize: Style.font.displayLarge
         }
       }
@@ -175,8 +176,8 @@ Item {
       ArtGlow {
         id: glow
         source: art
-        accent: Color.accent
-        background: Color.background
+        accent: Commons.Color.accent
+        background: Commons.Color.background
       }
     }
 
@@ -189,7 +190,7 @@ Item {
         width: parent.width
         textFormat: Text.PlainText
         text: root.svc && root.svc.title ? root.svc.title : root.tr("common.nothingPlaying", "Nothing playing")
-        color: Color.foreground
+        color: Commons.Color.foreground
         font.family: root.family
         font.pixelSize: Style.font.subtitle
         font.bold: true
@@ -201,7 +202,7 @@ Item {
         width: parent.width
         textFormat: Text.PlainText
         text: root.svc ? root.svc.artist : ""
-        color: Color.accent
+        color: Commons.Color.accent
         font.family: root.family
         font.pixelSize: Style.font.body
         elide: Text.ElideRight
@@ -210,7 +211,7 @@ Item {
         width: parent.width
         textFormat: Text.PlainText
         text: root.svc ? root.svc.album : ""
-        color: Color.foreground
+        color: Commons.Color.foreground
         opacity: 0.6
         font.family: root.family
         font.pixelSize: Style.font.bodySmall
@@ -247,7 +248,7 @@ Item {
             width: Style.space(6)
             height: Math.max(2, bars.height * (bars.levels[index] || 0))
             radius: Style.space(2)
-            color: Color.accent
+            color: Commons.Color.accent
             opacity: 0.35 + 0.5 * (bars.levels[index] || 0)
             Behavior on height { NumberAnimation { duration: 60 } }
           }
@@ -271,7 +272,7 @@ Item {
           }
           return next ? root.tr("player.upNext", "Up next:") + "  " + next.title + (next.artist ? "  ·  " + next.artist : "") : ""
         }
-        color: Color.foreground
+        color: Commons.Color.foreground
         opacity: 0.5
         font.family: root.family
         font.pixelSize: Style.font.caption
@@ -284,7 +285,7 @@ Item {
         // Key/label pairs are joined with no-break spaces (also in the
         // catalogs) so they never wrap apart.
         text: root.tr("player.keys", "Space\u00a0play/\u2060pause  ·  ,\u00a0.\u00a0prev/\u2060next  ·  ←\u00a0→\u00a0seek  ·  f\u00a0like  ·  r\u00a0radio  ·  t\u00a0repeat  ·  m\u00a0shuffle  ·  b\u00a0save  ·  Tab\u00a0views")
-        color: Color.foreground
+        color: Commons.Color.foreground
         opacity: 0.35
         font.family: root.family
         font.pixelSize: Style.font.caption
